@@ -18,6 +18,9 @@ public class playerMovement : MonoBehaviour
     [SerializeField] LayerMask groundLayer;
     [SerializeField] Transform groundCheck;
 
+    private AudioSource source;
+    public AudioClip jumpMeow;
+
     private float horizontal;
 
 
@@ -47,7 +50,7 @@ public class playerMovement : MonoBehaviour
     public void Move(InputAction.CallbackContext context)
     {
         horizontal = context.ReadValue<Vector2>().x;
-        Debug.Log(horizontal);
+        //Debug.Log(horizontal);
 
         if(horizontal != 0f)
         {
@@ -73,6 +76,7 @@ public class playerMovement : MonoBehaviour
         if (context.performed && IsGrounded())
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpPower);
+            source.PlayOneShot(jumpMeow, 1.0f);
         }
 
     }
