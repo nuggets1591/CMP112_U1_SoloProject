@@ -25,6 +25,7 @@ public class playerMovement : MonoBehaviour
     {
         rb.linearVelocity = new Vector2(horizontal * speed, rb.linearVelocity.y);
 
+        // set animations for if player is jumping or not
         if (IsGrounded())
         {
             animator.SetBool("isJumping", false);
@@ -35,11 +36,14 @@ public class playerMovement : MonoBehaviour
         }
     }
 
+    // checks if the player is touching the ground
     private bool IsGrounded()
     {
+        
         return Physics2D.OverlapCapsule(groundCheck.position, new Vector2(1f, 0.2f), CapsuleDirection2D.Horizontal, 0, groundLayer);
     }
 
+    // sets movement and movement animations of the player
     public void Move(InputAction.CallbackContext context)
     {
         horizontal = context.ReadValue<Vector2>().x;
@@ -63,6 +67,7 @@ public class playerMovement : MonoBehaviour
         }
     }
 
+    // allows player to jump if they touch the ground and press the button
     public void Jump(InputAction.CallbackContext context)
     {
         if (context.performed && IsGrounded())
