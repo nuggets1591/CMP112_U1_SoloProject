@@ -26,6 +26,7 @@ public class disappearingPlatform : MonoBehaviour
 
 
 
+    // start the disappear coroutine when colliding with player
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
@@ -36,14 +37,19 @@ public class disappearingPlatform : MonoBehaviour
 
     IEnumerator disappearCoroutine()
     {
+        // set opacity of object to 0.5
         spriteRenderer.color = new Color(1f, 1f, 1f, 0.5f);
+        // gets random number that is as random as possible
         UnityEngine.Random.InitState((int)DateTime.Now.Millisecond);
         int rNum = UnityEngine.Random.Range(1, 5);
-
+        
+        // wait as long as the random number
         yield return new WaitForSeconds(rNum);
 
+        // for testing purposes
         //Debug.Log(rNum);
 
+        // makes object disappear
         gameObject.SetActive(false);
 
     }

@@ -23,6 +23,10 @@ public class playerMovement : MonoBehaviour
 
     private float horizontal;
 
+    private void Awake()
+    {
+        source = GetComponent<AudioSource>();
+    }
 
     private void FixedUpdate()
     {
