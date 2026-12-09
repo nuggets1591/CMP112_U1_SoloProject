@@ -46,7 +46,8 @@ public class disappearingPlatform : MonoBehaviour
         // wait as long as the random number
         yield return new WaitForSeconds(rNum);
 
-        Debug.Log(rNum);
+        // for testing purposes
+        //Debug.Log(rNum);
 
         // makes object disappear
         gameObject.SetActive(false);
