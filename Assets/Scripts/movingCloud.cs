@@ -32,6 +32,7 @@ public class movingCloud : MonoBehaviour
         }
     }
 
+    // makes player child of platform when colliding with it so it moves with it
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if(collision.gameObject.CompareTag("Player"))
@@ -43,6 +44,7 @@ public class movingCloud : MonoBehaviour
         }
     }
 
+    // makes player child of nothing when leaving platform so it doesnt move with the platform anymore
     private void OnCollisionExit2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
